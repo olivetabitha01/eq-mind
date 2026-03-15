@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EQ Brain Explorer — Emotional Intelligence for Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --beige:#f7f2eb;--beige-mid:#ede5d8;--beige-deep:#d9cfc0;
+  --pink:#f5dfe8;--pink-mid:#ecc8d6;--pink-deep:#d9a8bc;--pink-accent:#c47a95;
+  --blue:#ddeaf5;--blue-mid:#c0d8ed;--blue-deep:#9dbfde;--blue-accent:#6a9fc0;
+  --ink:#2e2a26;--ink-soft:#6b6158;--ink-muted:#9e968d;--white:#fdfaf7;
+  --font-serif:'Cormorant Garamond',Georgia,serif;
+  --font-display:'DM Serif Display',Georgia,serif;
+  --font-body:'Nunito',sans-serif;
+  --r-sm:8px;--r-md:16px;--r-lg:24px;--r-xl:36px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--beige);color:var(--ink);overflow-x:hidden;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.hero-split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:0;}
+.hs-left{background:linear-gradient(135deg,#fce8f0 0%,#f5dfe8 50%,#eed8e4 100%);}
+.hs-right{background:linear-gradient(225deg,#e8f2fc 0%,#ddeaf5 50%,#d0e4f2 100%);}
+.hs-left::after,.hs-right::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(46,42,38,.05) 1px,transparent 1px);background-size:22px 22px;}
+.dc{position:absolute;border-radius:50%;pointer-events:none;}
+.dc1{width:360px;height:360px;background:rgba(255,255,255,.3);top:-90px;left:-70px;}
+.dc2{width:220px;height:220px;background:rgba(196,122,149,.12);bottom:80px;left:140px;}
+.dc3{width:280px;height:280px;background:rgba(255,255,255,.25);top:-50px;right:-60px;}
+.dc4{width:180px;height:180px;background:rgba(106,159,192,.13);bottom:100px;right:120px;}
+
+nav{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:28px 56px;}
+.logo{font-family:var(--font-display);font-size:24px;color:var(--ink);}
+.logo .lp{color:var(--pink-accent);}.logo .lb{color:var(--blue-accent);}
+.nav-pill{font-size:12px;font-weight:500;color:var(--ink-soft);background:rgba(255,255,255,.65);border:1px solid rgba(46,42,38,.1);padding:8px 20px;border-radius:20px;backdrop-filter:blur(8px);}
+
+.hero-body{position:relative;z-index:10;flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 0 60px;}
+.hero-divider{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(46,42,38,.14) 20%,rgba(46,42,38,.14) 80%,transparent);z-index:10;transform:translateX(-50%);}
+.hero-divider-dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--beige);border:1px solid var(--beige-deep);border-radius:50%;width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:17px;color:var(--ink-soft);z-index:11;box-shadow:0 4px 18px rgba(0,0,0,.07);}
+
+.hero-panel{padding:48px 72px;display:flex;flex-direction:column;gap:22px;}
+.ptag{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:5px 14px;border-radius:20px;width:fit-content;}
+.ptag-p{background:var(--pink-mid);color:var(--pink-accent);}
+.ptag-b{background:var(--blue-mid);color:var(--blue-accent);}
+.phead{font-family:var(--font-display);font-size:clamp(36px,4vw,56px);line-height:1.06;color:var(--ink);letter-spacing:-.02em;}
+.phead em{font-style:italic;}
+.phead-p em{color:var(--pink-accent);}
+.phead-b em{color:var(--blue-accent);}
+.pdesc{font-size:13.5px;color:var(--ink-soft);line-height:1.75;max-width:320px;}
+.ptraits{display:flex;flex-direction:column;gap:7px;}
+.trait{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;color:var(--ink-soft);padding:7px 14px;border-radius:var(--r-sm);width:fit-content;}
+.trait-p{background:rgba(245,223,232,.55);}
+.trait-b{background:rgba(221,234,245,.55);}
+.hero-ctas{position:relative;z-index:10;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 56px 48px;}
+.cta{font-family:var(--font-body);font-weight:700;font-size:14px;border:none;cursor:pointer;padding:14px 34px;border-radius:var(--r-xl);text-decoration:none;transition:transform .2s,box-shadow .2s;letter-spacing:.02em;}
+.cta-p{background:var(--pink-accent);color:white;}
+.cta-p:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(196,122,149,.35);}
+.cta-b{background:var(--blue-accent);color:white;}
+.cta-b:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(106,159,192,.35);}
+
+/* PAGE */
+.pg{padding:76px 56px;max-width:1300px;margin:0 auto;}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:9px;display:flex;align-items:center;gap:9px;}
+.eyebrow::before{content:'';display:inline-block;width:22px;height:1px;background:var(--beige-deep);}
+.stitle{font-family:var(--font-display);font-size:clamp(28px,3.5vw,46px);color:var(--ink);line-height:1.1;letter-spacing:-.02em;margin-bottom:7px;}
+.stitle em{font-style:italic;color:var(--pink-accent);}
+.stitle .be{color:var(--blue-accent);}
+.ssub{font-size:13.5px;color:var(--ink-soft);line-height:1.72;max-width:500px;margin-bottom:44px;}
+
+/* ASSESS WRAP */
+.aw{background:var(--white);border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--beige-deep);box-shadow:0 8px 48px rgba(46,42,38,.06);}
+.ah{display:grid;grid-template-columns:1fr 1fr;}
+.ahp{padding:28px 36px;display:flex;align-items:center;gap:13px;}
+.ahp-l{background:linear-gradient(135deg,#fce8f0,#f5dfe8);border-right:1px solid rgba(196,122,149,.18);}
+.ahp-r{background:linear-gradient(135deg,#e8f2fc,#ddeaf5);}
+.ahi{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.aht{flex:1;}
+.ahlb{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:2px;}
+.ahtt{font-family:var(--font-display);font-size:19px;}
+.ahtt-p{color:var(--pink-accent);}.ahtt-b{color:var(--blue-accent);}
+.ahprog{height:3px;background:rgba(46,42,38,.08);border-radius:2px;margin-top:7px;overflow:hidden;}
+.ahbar-p{height:100%;background:var(--pink-accent);border-radius:2px;width:0;transition:width .5s ease;}
+.ahbar-b{height:100%;background:var(--blue-accent);border-radius:2px;width:0;transition:width .5s ease;}
+.ahchip{font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(255,255,255,.8);color:var(--ink-soft);border:1px solid rgba(46,42,38,.09);white-space:nowrap;transition:all .3s;}
+
+.abody{display:grid;grid-template-columns:1fr 1fr;}
+.acol{padding:28px 36px;display:flex;flex-direction:column;gap:16px;}
+.acol-l{border-right:1px solid var(--beige-mid);}
+
+.qc{background:var(--white);border:1px solid var(--beige-mid);border-radius:var(--r-md);padding:18px 20px;transition:border-color .2s,box-shadow .2s;}
+.qc.ans-p{border-color:var(--pink-mid);background:rgba(252,232,240,.18);}
+.qc.ans-b{border-color:var(--blue-mid);background:rgba(232,242,252,.18);}
+.qc:hover{box-shadow:0 4px 14px rgba(0,0,0,.05);}
+.qdrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;}
+.qdom{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:20px;}
+.qdom-p{background:var(--pink);color:var(--pink-accent);}
+.qdom-b{background:var(--blue);color:var(--blue-accent);}
+.qidx{font-size:11px;color:var(--ink-muted);font-weight:500;}
+.qtext{font-size:13px;line-height:1.65;color:var(--ink);margin-bottom:14px;}
+.srow{display:flex;gap:5px;}
+.sopt{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;}
+.sdot{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--beige-deep);background:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--ink-muted);transition:all .18s;cursor:pointer;}
+.sopt:hover .sdot{transform:scale(1.1);}
+.sdot.sp{background:var(--pink-accent);border-color:var(--pink-accent);color:white;}
+.sdot.sb{background:var(--blue-accent);border-color:var(--blue-accent);color:white;}
+.scap{font-size:8.5px;color:var(--ink-muted);text-align:center;}
+
+/* RESULTS */
+.rs{padding:44px 36px;display:none;animation:fup .5s ease both;border-top:1px solid var(--beige-mid);}
+.rs.show{display:block;}
+@keyframes fup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px;}
+.rc{border-radius:var(--r-lg);padding:28px;}
+.rc-p{background:linear-gradient(135deg,#fce8f0,#f5dfe8);}
+.rc-b{background:linear-gradient(135deg,#e8f2fc,#ddeaf5);}
+.rbl{font-family:var(--font-display);font-size:16px;color:var(--ink);margin-bottom:8px;}
+.rsr{display:flex;align-items:flex-end;gap:6px;margin-bottom:3px;}
+.rsn{font-family:var(--font-display);font-size:60px;line-height:1;letter-spacing:-3px;}
+.rsn-p{color:var(--pink-accent);}.rsn-b{color:var(--blue-accent);}
+.rsmax{font-family:var(--font-display);font-size:22px;color:var(--ink-muted);padding-bottom:8px;}
+.rlevel{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 13px;border-radius:20px;display:inline-block;margin-bottom:14px;}
+.rl-p{background:rgba(196,122,149,.16);color:var(--pink-accent);}
+.rl-b{background:rgba(106,159,192,.16);color:var(--blue-accent);}
+.rtrack{height:4px;background:rgba(46,42,38,.1);border-radius:2px;overflow:hidden;margin-bottom:18px;}
+.rfill{height:100%;border-radius:2px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.rfill-p{background:var(--pink-accent);}.rfill-b{background:var(--blue-accent);}
+.rins{font-size:12.5px;color:var(--ink-soft);line-height:1.7;padding-top:14px;border-top:1px solid rgba(46,42,38,.08);}
+
+/* DOMAIN BREAKDOWN */
+.dbreak{background:var(--beige);border-radius:var(--r-lg);padding:28px;margin-bottom:22px;}
+.dbtitle{font-family:var(--font-display);font-size:20px;color:var(--ink);margin-bottom:18px;}
+.drows{display:flex;flex-direction:column;gap:13px;}
+.drow{display:grid;grid-template-columns:128px 1fr auto;align-items:center;gap:14px;}
+.dname{font-size:11px;font-weight:600;color:var(--ink-soft);}
+.dbwrap{display:flex;flex-direction:column;gap:4px;}
+.dbtrack{height:7px;background:rgba(46,42,38,.08);border-radius:4px;overflow:hidden;}
+.dbar{height:100%;border-radius:4px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1);}
+.dbar-p{background:linear-gradient(90deg,var(--pink-deep),var(--pink-accent));}
+.dbar-b{background:linear-gradient(90deg,var(--blue-deep),var(--blue-accent));}
+.dval{font-size:11px;font-weight:700;color:var(--ink-muted);min-width:30px;text-align:right;}
+
+/* OVERALL */
+.overall{background:linear-gradient(135deg,var(--beige-mid),var(--beige-deep));border-radius:var(--r-lg);padding:36px;text-align:center;border:1px solid var(--beige-deep);}
+.olabel{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:14px;}
+.orow{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:18px;}
+.onum{font-family:var(--font-display);font-size:80px;color:var(--ink);line-height:1;letter-spacing:-4px;}
+.odet .ograde{font-family:var(--font-display);font-size:30px;color:var(--ink);line-height:1.1;margin-bottom:5px;}
+.odet .opct{font-size:12px;color:var(--ink-soft);}
+.odesc{font-size:13px;color:var(--ink-soft);line-height:1.72;max-width:580px;margin:0 auto;padding-top:14px;border-top:1px solid rgba(46,42,38,.1);}
+
+/* ACTIVITIES */
+.actcols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:6px;}
+.achead{display:flex;align-items:center;gap:11px;padding:18px 22px;border-radius:var(--r-md);margin-bottom:18px;}
+.ach-p{background:linear-gradient(135deg,#fce8f0,#f5dfe8);}
+.ach-b{background:linear-gradient(135deg,#e8f2fc,#ddeaf5);}
+.achi{font-size:22px;}
+.achlab{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);}
+.achname{font-family:var(--font-display);font-size:19px;color:var(--ink);}
+.acard{background:var(--white);border:1px solid var(--beige-mid);border-radius:var(--r-md);overflow:hidden;margin-bottom:14px;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.acard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08);}
+.acbody{padding:18px 20px;}
+.acdomain{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:20px;display:inline-block;margin-bottom:8px;}
+.acd-p{background:var(--pink);color:var(--pink-accent);}
+.acd-b{background:var(--blue);color:var(--blue-accent);}
+.actitle{font-family:var(--font-display);font-size:17px;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em;}
+.acdesc{font-size:12px;color:var(--ink-soft);line-height:1.6;}
+.acfoot{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-top:1px solid var(--beige-mid);}
+.actime{font-size:10px;color:var(--ink-muted);font-weight:500;}
+.acopen{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;transition:transform .2s;}
+.acopen-p{background:var(--pink);color:var(--pink-accent);}
+.acopen-b{background:var(--blue);color:var(--blue-accent);}
+.acard:hover .acopen{transform:translateX(3px);}
+
+/* DAILY */
+.daily-wrap{background:linear-gradient(135deg,var(--pink) 0%,var(--beige) 50%,var(--blue) 100%);border-radius:var(--r-xl);padding:52px;margin-top:72px;}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px;}
+.dcard{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:var(--r-lg);padding:26px;backdrop-filter:blur(8px);}
+.dtime{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.dtime::before{content:'';display:block;width:18px;height:1px;background:var(--beige-deep);}
+.dname{font-family:var(--font-display);font-size:19px;color:var(--ink);margin-bottom:8px;}
+.ddesc{font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin-bottom:14px;}
+.dtips{display:flex;flex-direction:column;gap:5px;}
+.dtip{font-size:11.5px;padding:7px 11px;border-radius:5px;line-height:1.5;}
+.dtp{background:var(--pink);color:var(--pink-accent);}
+.dtb{background:var(--blue);color:var(--blue-accent);}
+
+/* MODAL */
+.moverlay{position:fixed;inset:0;background:rgba(46,42,38,.48);backdrop-filter:blur(10px);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.moverlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--white);border-radius:var(--r-xl);max-width:560px;width:100%;max-height:85vh;overflow-y:auto;padding:40px;transform:scale(.95);transition:transform .3s;border:1px solid var(--beige-deep);}
+.moverlay.open .modal{transform:scale(1);}
+.mclose{float:right;margin-left:14px;background:var(--beige-mid);border:none;cursor:pointer;width:34px;height:34px;border-radius:50%;font-size:15px;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.mclose:hover{background:var(--beige-deep);}
+.mtitle{font-family:var(--font-display);font-size:28px;color:var(--ink);letter-spacing:-.02em;margin:10px 0 10px;clear:both;}
+.mdesc{font-size:13.5px;color:var(--ink-soft);line-height:1.7;margin-bottom:24px;}
+.msteps{display:flex;flex-direction:column;gap:10px;}
+.mstep{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:var(--r-sm);background:var(--beige);}
+.snum{font-family:var(--font-display);font-size:20px;min-width:28px;}
+.snum-p{color:var(--pink-accent);}.snum-b{color:var(--blue-accent);}
+.stxt{font-size:13px;color:var(--ink);line-height:1.6;padding-top:2px;}
+.mtbadge{margin-top:20px;padding:14px 18px;background:var(--beige-mid);border-radius:var(--r-sm);display:flex;align-items:center;gap:10px;}
+.mtlab{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);}
+.mtval{font-family:var(--font-display);font-size:17px;color:var(--ink);}
+
+/* FOOTER */
+footer{background:var(--ink);padding:52px;text-align:center;}
+.flogo{font-family:var(--font-display);font-size:28px;margin-bottom:9px;}
+.flp{color:var(--pink-mid);}.flb{color:var(--blue-mid);}
+.fsub{font-size:12px;color:rgba(247,242,235,.38);font-weight:300;margin-bottom:22px;}
+.fdiv{width:36px;height:1px;background:rgba(247,242,235,.14);margin:0 auto 18px;}
+.fcopy{font-size:10px;color:rgba(247,242,235,.18);letter-spacing:.06em;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:18px 22px;}
+  .hero-body{grid-template-columns:1fr;}
+  .hero-panel{padding:32px 22px;}
+  .hero-divider{display:none;}
+  .hero-ctas{padding:0 22px 40px;}
+  .pg{padding:52px 22px;}
+  .ah,.abody,.rg,.actcols{grid-template-columns:1fr;}
+  .acol-l{border-right:none;border-bottom:1px solid var(--beige-mid);}
+  .ahp-l{border-right:none;border-bottom:1px solid rgba(196,122,149,.18);}
+  .dgrid{grid-template-columns:1fr;}
+  .drow{grid-template-columns:110px 1fr auto;}
+  .orow{flex-direction:column;text-align:center;}
+  .daily-wrap{padding:32px 22px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-split"><div class="hs-left"></div><div class="hs-right"></div></div>
+  <div class="dc dc1"></div><div class="dc dc2"></div><div class="dc dc3"></div><div class="dc dc4"></div>
+
+  <nav>
+    <div class="logo"><span class="lp">EQ</span><span class="lb">Mind</span></div>
+    <div class="nav-pill">Emotional Intelligence Explorer</div>
+  </nav>
+
+  <div class="hero-body">
+    <div class="hero-divider"><div class="hero-divider-dot">vs</div></div>
+
+    <div class="hero-panel">
+      <div class="ptag ptag-p">🔢 Left Brain</div>
+      <h1 class="phead phead-p">Logic<br>meets <em>feeling.</em></h1>
+      <p class="pdesc">You think in systems, patterns, and causes. Discover how your analytical mind can become your greatest emotional asset.</p>
+      <div class="ptraits">
+        <span class="trait trait-p">📊 Data-driven awareness</span>
+        <span class="trait trait-p">🔎 Root-cause empathy</span>
+        <span class="trait trait-p">📋 Structured regulation</span>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="ptag ptag-b">🎨 Right Brain</div>
+      <h1 class="phead phead-b">Intuition<br>meets <em>wisdom.</em></h1>
+      <p class="pdesc">You think in images, stories, and sensations. Learn how your creative depth unlocks emotional intelligence others can only imagine.</p>
+      <div class="ptraits">
+        <span class="trait trait-b">🎨 Expressive self-awareness</span>
+        <span class="trait trait-b">📖 Narrative empathy</span>
+        <span class="trait trait-b">🎵 Creative regulation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="#assess" class="cta cta-p">🔢 Left Brain Assessment →</a>
+    <a href="#assess" class="cta cta-b">🎨 Right Brain Assessment →</a>
+  </div>
+</header>
+
+<!-- ASSESSMENT -->
+<section class="pg reveal" id="assess">
+  <div class="eyebrow">Assessment</div>
+  <h2 class="stitle">Answer both sides.<br><em>See</em> your full <span class="be">EQ picture.</span></h2>
+  <p class="ssub">Rate each statement 1 (Never) to 5 (Always). Complete both columns to unlock your total EQ score with a domain-by-domain breakdown.</p>
+
+  <div class="aw">
+    <div class="ah">
+      <div class="ahp ahp-l">
+        <div class="ahi">🔢</div>
+        <div class="aht">
+          <div class="ahlb">Left Brain</div>
+          <div class="ahtt ahtt-p">Logical Thinker</div>
+          <div class="ahprog"><div class="ahbar-p" id="bar-l"></div></div>
+        </div>
+        <div class="ahchip" id="chip-l">0 / 25</div>
+      </div>
+      <div class="ahp ahp-r">
+        <div class="ahi">🎨</div>
+        <div class="aht">
+          <div class="ahlb">Right Brain</div>
+          <div class="ahtt ahtt-b">Creative Thinker</div>
+          <div class="ahprog"><div class="ahbar-b" id="bar-r"></div></div>
+        </div>
+        <div class="ahchip" id="chip-r">0 / 25</div>
+      </div>
+    </div>
+
+    <div class="abody">
+      <div class="acol acol-l" id="col-l"></div>
+      <div class="acol" id="col-r"></div>
+    </div>
+
+    <div class="rs" id="rs">
+      <div class="rg">
+        <div class="rc rc-p">
+          <div class="rbl">🔢 Left Brain EQ</div>
+          <div class="rsr"><span class="rsn rsn-p" id="rln">0</span><span class="rsmax">/25</span></div>
+          <span class="rlevel rl-p" id="rll">—</span>
+          <div class="rtrack"><div class="rfill rfill-p" id="rlf"></div></div>
+          <div class="rins" id="rli"></div>
+        </div>
+        <div class="rc rc-b">
+          <div class="rbl">🎨 Right Brain EQ</div>
+          <div class="rsr"><span class="rsn rsn-b" id="rrn">0</span><span class="rsmax">/25</span></div>
+          <span class="rlevel rl-b" id="rrl">—</span>
+          <div class="rtrack"><div class="rfill rfill-b" id="rrf"></div></div>
+          <div class="rins" id="rri"></div>
+        </div>
+      </div>
+
+      <div class="dbreak">
+        <div class="dbtitle">EQ Domain Breakdown</div>
+        <div class="drows" id="drows"></div>
+      </div>
+
+      <div class="overall">
+        <div class="olabel">Your Overall EQ Score</div>
+        <div class="orow">
+          <div class="onum" id="onum">—</div>
+          <div class="odet">
+            <div class="ograde" id="ograde">—</div>
+            <div class="opct" id="opct">out of 50 points</div>
+          </div>
+        </div>
+        <div class="odesc" id="odesc"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="pg reveal" id="activities">
+  <div class="eyebrow">Activities</div>
+  <h2 class="stitle">Grow both sides.<br><em>Build</em> whole-brain <span class="be">EQ.</span></h2>
+  <p class="ssub">Click any card for the full step-by-step guide tailored to your thinking style.</p>
+
+  <div class="actcols">
+    <div>
+      <div class="achead ach-p"><span class="achi">🔢</span><div><div class="achlab">Left Brain</div><div class="achname">Logical Activities</div></div></div>
+      <div id="acts-l"></div>
+    </div>
+    <div>
+      <div class="achead ach-b"><span class="achi">🎨</span><div><div class="achlab">Right Brain</div><div class="achname">Creative Activities</div></div></div>
+      <div id="acts-r"></div>
+    </div>
+  </div>
+
+  <div class="daily-wrap">
+    <div class="eyebrow" style="color:var(--ink-muted);">Daily Practice</div>
+    <h2 class="stitle" style="font-size:30px;">Small rituals. <em>Big</em> change.</h2>
+    <div class="dgrid">
+      <div class="dcard">
+        <div class="dtime">Morning</div>
+        <div class="dname">3-Breath Check-in</div>
+        <div class="ddesc">Before screens — 3 slow breaths and one emotion named.</div>
+        <div class="dtips"><div class="dtip dtp">🔢 Rate it 1–10</div><div class="dtip dtb">🎨 Assign it a colour</div></div>
+      </div>
+      <div class="dcard">
+        <div class="dtime">Friction Point</div>
+        <div class="dname">The Pause</div>
+        <div class="ddesc">Strong emotion? Stop. Hand on chest. One question.</div>
+        <div class="dtips"><div class="dtip dtp">🔢 "What expectation broke?"</div><div class="dtip dtb">🎨 "What image comes up?"</div></div>
+      </div>
+      <div class="dcard">
+        <div class="dtime">Evening</div>
+        <div class="dname">One Emotion, One Lesson</div>
+        <div class="ddesc">One emotion from today. What did it teach you?</div>
+        <div class="dtips"><div class="dtip dtp">🔢 Root cause + next step</div><div class="dtip dtb">🎨 Sketch or one sentence</div></div>
+      </div>
+      <div class="dcard">
+        <div class="dtime">Weekly</div>
+        <div class="dname">Blind Spot Challenge</div>
+        <div class="ddesc">Each week, exercise your weaker thinking mode.</div>
+        <div class="dtips"><div class="dtip dtp">🔢 Sit with ambiguity 5 mins</div><div class="dtip dtb">🎨 Debug one emotion logically</div></div>
+      </div>
+      <div class="dcard" style="grid-column:span 2">
+        <div class="dtime">The Goal</div>
+        <div class="dname">Both Hemispheres Together</div>
+        <div class="ddesc">High EQ isn't left or right — it's both. The analytical mind gives emotions precision. The creative mind gives them depth. The goal is to move fluidly between both as each moment demands.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="moverlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-inner"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo"><span class="flp">EQ</span><span class="flb">Mind</span></div>
+  <p class="fsub">Emotional Intelligence Explorer for Students</p>
+  <div class="fdiv"></div>
+  <p class="fcopy">Built for curious minds. Designed for growth.</p>
+</footer>
+
+<script>
+const domains=['Self-Awareness','Regulation','Empathy','Motivation','Social Skills'];
+const Qs={
+  l:[
+    {d:'Self-Awareness',t:'When you feel frustrated, can you name the exact cause — a violated expectation, inefficiency, or unclear logic?'},
+    {d:'Regulation',t:'Do you have a mental checklist you run through when you feel overwhelmed or emotionally reactive?'},
+    {d:'Empathy',t:'When a peer reacts emotionally, do you pause to logically model what they might feel before responding?'},
+    {d:'Motivation',t:'Can you name the emotional "why" behind your goals — beyond logic — that keeps you going when the plan fails?'},
+    {d:'Social Skills',t:'Do you deliberately adapt your communication style when someone is in a different emotional state than you?'}
+  ],
+  r:[
+    {d:'Self-Awareness',t:'If your emotional state were a colour or texture right now, could you name it — and has it shifted in the last 24 hours?'},
+    {d:'Regulation',t:'When emotionally charged, do you channel that energy into creative output before making decisions?'},
+    {d:'Empathy',t:'When someone describes a problem, do you form a vivid mental scene of their experience that changes how you respond?'},
+    {d:'Motivation',t:'Can you access a mental story or scene that reconnects you to your purpose when motivation dips?'},
+    {d:'Social Skills',t:'Do you use metaphor, story, or analogy when helping someone through emotional difficulty — and does it land?'}
+  ]
+};
+const ins={
+  l:{low:'Your analytical EQ is an emerging system. Start with the Emotion Spreadsheet — data is your natural gateway into emotional literacy. Track for 2 weeks.',mid:'Solid foundations, but regulation under pressure may be inconsistent. The Decision Delay Protocol will help you create space between feeling and reaction.',high:'Strong logical EQ. Your next edge is sitting with emotional ambiguity in others without solving it. Try Character Writing — it will feel uncomfortable, which means it is working.'},
+  r:{low:'Your creative EQ is a sketch waiting to be coloured. The Emotion Portrait is the perfect starting point — you will surprise yourself with what emerges.',mid:'You feel deeply but may act before processing. The Soundtrack Method can help you bridge emotional states before making important choices.',high:'Rich intuitive EQ. Your growth edge is grounding big feelings in specifics. Try the Values Audit to bring structure to your emotional depth.'}
+};
+const overallData=[
+  [0,20,'Emerging','You are at the very beginning of your EQ journey — and that is exciting. Every skill you build here compounds. Start with one activity from each column and build slowly. EQ is like a muscle: it grows with gentle, consistent practice.'],
+  [21,35,'Developing','You have genuine emotional awareness but uneven regulation and empathy skills. Focus on the domains where your scores were lowest. Growth at this stage often feels uncomfortable — that discomfort is the work.'],
+  [36,44,'Capable','Strong EQ foundations across both brain types. You are someone others likely turn to for emotional support. Your next level is integration — using both analytical and creative modes fluidly, matching the mode to the moment.'],
+  [45,50,'Advanced','Exceptional emotional intelligence across both hemispheres. You lead with empathy, regulate with intention, and inspire others with your presence. Continue developing others and watch how teaching deepens your own EQ.']
+];
+const acts=[
+  {s:'l',d:'Self-Awareness',title:'Emotion Spreadsheet',desc:'Log situation → emotion → body signal → trigger → response. After 2 weeks, find patterns.',time:'5 min/day',steps:['Open a notes app or notebook.','Every evening: what happened, how you felt, where you felt it in your body.','After 1 week, look for repeated triggers and responses.','Name your top 3 emotional patterns and write a hypothesis for each.']},
+  {s:'l',d:'Regulation',title:'Decision Delay Protocol',desc:'If emotion scores above 6/10, defer all important decisions by 20 minutes.',time:'20-min rule',steps:['Rate emotional intensity 1–10 before any big decision.','If intensity > 6, write "WAIT 20" at the top of your notes.','During 20 mins: write the emotional argument and logical argument side by side.','After 20 mins, re-read both and decide from a calmer state.']},
+  {s:'l',d:'Empathy',title:'Perspective Simulation',desc:'Write a step-by-step account of what the other person experienced — their assumptions and fears.',time:'10–15 min',steps:['Pick a recent conflict or misunderstanding.','Write their story in first person — what did they see, assume, fear?','Score (1–10) how logical their actions were given their worldview.','Aim for 8+. This forces genuine perspective-taking.']},
+  {s:'l',d:'Motivation',title:'Values Audit',desc:'Map your top 5 values and identify exactly when each is fulfilled or violated.',time:'30 min once',steps:['Write your top 5 personal values (fairness, excellence, connection, etc.).','For each: "I feel energised when __ is present."','For each: "I feel drained when __ is violated."','Use this as a filter when you feel emotionally flat — which value is missing?']},
+  {s:'r',d:'Self-Awareness',title:'The Emotion Portrait',desc:'Draw, paint, or collage how you feel right now. Revisit after an hour and notice what changed.',time:'15–20 min',steps:['Grab any drawing or creative tool — no skill required.','Express your current emotional state visually. No labels or words.','Set it aside and do something else for an hour.','Return: what would you change? What does that difference tell you?']},
+  {s:'r',d:'Regulation',title:'The Soundtrack Method',desc:'Keep a playlist for each emotional state and use music to consciously transition between states.',time:'Ongoing',steps:['Create 4 playlists: Overwhelmed, Focused, Joyful, Reflective.','When you notice a big emotion, consciously choose the matching playlist.','After 10 minutes, switch to the playlist of the state you want to move toward.','Track which transitions work best for your emotional rhythms.']},
+  {s:'r',d:'Empathy',title:'Character Writing',desc:'Write a scene from the perspective of someone you\'re in conflict with, using their voice.',time:'20 min',steps:['Pick one person you\'ve had a recent difficulty with.','Write 200 words in first person as them, describing your recent interaction.','Include what they noticed, felt, and feared.','Read it aloud — the voice shift often unlocks genuine empathy.']},
+  {s:'r',d:'Motivation',title:'Future Self Letter',desc:'A letter from your future self (5 years ahead). Let the emotion of that imagined future pull you forward.',time:'20–30 min',steps:['Imagine yourself 5 years from now, having grown through this moment.','Write a letter from that future version of you to you today.','Be vivid and specific — what do you see, feel, and know that you don\'t yet?','Re-read whenever motivation dips. Update every 6 months.']}
+];
+
+const sc={l:{},r:{}};
+
+function renderQs(){
+  ['l','r'].forEach(s=>{
+    document.getElementById('col-'+s).innerHTML=Qs[s].map((q,i)=>`
+      <div class="qc" id="qc-${s}-${i}">
+        <div class="qdrow">
+          <span class="qdom qdom-${s==='l'?'p':'b'}">${q.d}</span>
+          <span class="qidx">Q${i+1}</span>
+        </div>
+        <div class="qtext">${q.t}</div>
+        <div class="srow">${[1,2,3,4,5].map(v=>`
+          <div class="sopt" onclick="rate('${s}',${i},${v})">
+            <div class="sdot" id="sd-${s}-${i}-${v}">${v}</div>
+            <span class="scap">${v===1?'Never':v===3?'Sometimes':v===5?'Always':''}</span>
+          </div>`).join('')}
+        </div>
+      </div>`).join('');
+  });
+}
+
+function rate(s,i,v){
+  sc[s][i]=v;
+  for(let x=1;x<=5;x++){
+    const el=document.getElementById(`sd-${s}-${i}-${x}`);
+    if(el){el.classList.remove('sp','sb');if(x===v)el.classList.add(s==='l'?'sp':'sb');}
+  }
+  const c=document.getElementById(`qc-${s}-${i}`);
+  if(c){c.classList.remove('ans-p','ans-b');c.classList.add(s==='l'?'ans-p':'ans-b');}
+  updateProg(s);
+  if(Object.keys(sc.l).length>=5&&Object.keys(sc.r).length>=5)showResults();
+}
+
+function updateProg(s){
+  const t=Object.values(sc[s]).reduce((a,b)=>a+b,0);
+  document.getElementById('bar-'+s).style.width=((t/25)*100)+'%';
+  document.getElementById('chip-'+s).textContent=t+' / 25';
+}
+
+function getLevel(n){return n<=10?'Emerging':n<=17?'Developing':n<=21?'Capable':'Advanced';}
+function getIKey(n){return n<=10?'low':n<=17?'mid':'high';}
+
+function showResults(){
+  const lt=Object.values(sc.l).reduce((a,b)=>a+b,0);
+  const rt=Object.values(sc.r).reduce((a,b)=>a+b,0);
+  const grand=lt+rt;
+  const panel=document.getElementById('rs');
+  panel.classList.add('show');
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+
+  document.getElementById('rln').textContent=lt;
+  document.getElementById('rll').textContent=getLevel(lt);
+  document.getElementById('rli').textContent=ins.l[getIKey(lt)];
+  setTimeout(()=>{document.getElementById('rlf').style.width=((lt/25)*100)+'%';},200);
+
+  document.getElementById('rrn').textContent=rt;
+  document.getElementById('rrl').textContent=getLevel(rt);
+  document.getElementById('rri').textContent=ins.r[getIKey(rt)];
+  setTimeout(()=>{document.getElementById('rrf').style.width=((rt/25)*100)+'%';},300);
+
+  document.getElementById('drows').innerHTML=domains.map((d,i)=>{
+    const lv=sc.l[i]||0,rv=sc.r[i]||0;
+    return `<div class="drow">
+      <span class="dname">${d}</span>
+      <div class="dbwrap">
+        <div class="dbtrack"><div class="dbar dbar-p" data-w="${(lv/5)*100}"></div></div>
+        <div class="dbtrack"><div class="dbar dbar-b" data-w="${(rv/5)*100}"></div></div>
+      </div>
+      <div class="dval">${lv+rv}/10</div>
+    </div>`;
+  }).join('');
+  setTimeout(()=>{document.querySelectorAll('.dbar').forEach(b=>{b.style.width=b.dataset.w+'%';});},400);
+
+  document.getElementById('onum').textContent=grand;
+  let g='',desc='';
+  for(const [lo,hi,gr,de] of overallData){if(grand>=lo&&grand<=hi){g=gr;desc=de;break;}}
+  document.getElementById('ograde').textContent=g;
+  document.getElementById('opct').textContent=`${grand} out of 50 · ${Math.round((grand/50)*100)}%`;
+  document.getElementById('odesc').textContent=desc;
+}
+
+function renderActs(){
+  ['l','r'].forEach(s=>{
+    document.getElementById('acts-'+s).innerHTML=acts.filter(a=>a.s===s).map((a,_)=>{
+      const idx=acts.indexOf(a);
+      return `<div class="acard" onclick="openModal(${idx})">
+        <div class="acbody">
+          <span class="acdomain acd-${s==='l'?'p':'b'}">${a.d}</span>
+          <div class="actitle">${a.title}</div>
+          <div class="acdesc">${a.desc}</div>
+        </div>
+        <div class="acfoot">
+          <span class="actime">⏱ ${a.time}</span>
+          <div class="acopen acopen-${s==='l'?'p':'b'}">→</div>
+        </div>
+      </div>`;
+    }).join('');
+  });
+}
+
+function openModal(idx){
+  const a=acts[idx],s=a.s;
+  document.getElementById('modal-inner').innerHTML=`
+    <button class="mclose" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div><span class="acdomain acd-${s==='l'?'p':'b'}">${s==='l'?'🔢 Logical':'🎨 Creative'} · ${a.d}</span></div>
+    <div class="mtitle">${a.title}</div>
+    <div class="mdesc">${a.desc}</div>
+    <div class="msteps">${a.steps.map((st,i)=>`
+      <div class="mstep">
+        <div class="snum ${s==='l'?'snum-p':'snum-b'}">0${i+1}</div>
+        <div class="stxt">${st}</div>
+      </div>`).join('')}
+    </div>
+    <div class="mtbadge"><div class="mtlab">Time needed</div><div class="mtval">⏱ ${a.time}</div></div>`;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(e){if(e.target===document.getElementById('modal'))document.getElementById('modal').classList.remove('open');}
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+renderQs();
+renderActs();
+</script>
+</body>
+</html>
